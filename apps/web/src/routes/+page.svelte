@@ -11,6 +11,7 @@
   import { ensureGoogleFonts } from "$lib/fonts";
   import { isMobileDevice } from "$lib/device";
   import MobileGate from "$lib/MobileGate.svelte";
+  import DonateToast from "$lib/DonateToast.svelte";
   import SignInDialog, { type AuthResult } from "$lib/editor/SignInDialog.svelte";
   import { KEYWORDS_META } from "$lib/keywords";
 
@@ -273,6 +274,7 @@
 
 {#if mobile}
   <MobileGate />
+  <DonateToast class="sticky bottom-4 mx-4 mb-4" />
 {:else}
   <div class="font-mono-ui relative flex h-screen overflow-hidden bg-background text-foreground">
     <!-- Loaded when it opens: first-run only, so it shouldn't sit in the editor bundle. -->
@@ -322,7 +324,7 @@
       </aside>
     {/if}
 
-    <main class="min-h-0 min-w-0 flex-1 overflow-hidden">
+    <main class="relative min-h-0 min-w-0 flex-1 overflow-hidden">
       <Canvas
         {editor}
         isLive={hasLive ? np.isLive : true}
@@ -335,6 +337,8 @@
         album={dAlbum}
         art={dArt}
       />
+      <!-- Inside main so it moves with the canvas instead of covering the inspector. -->
+      <DonateToast class="absolute right-4 bottom-20 w-80" />
     </main>
 
     {#if rightOpen}
